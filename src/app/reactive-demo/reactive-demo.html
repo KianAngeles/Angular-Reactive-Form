@@ -1,0 +1,107 @@
+<div class="min-vh-100 d-flex align-items-center justify-content-center bg-light">
+  <div class="card shadow-sm border-0 p-4" style="width: 100%; max-width: 520px; border-radius: 12px;">
+
+    <h3 class="mb-4 text-center fw-semibold">Reactive Form Demo</h3>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+      <!-- Username -->
+      <div class="mb-3">
+        <label class="form-label small text-muted">Username</label>
+        <input class="form-control minimalist-input" placeholder="Username" formControlName="username" />
+        <small class="text-danger" *ngIf="isInvalid('username')">
+          Username: 4–12 chars (letters/numbers/_)
+        </small>
+      </div>
+
+      <!-- Email -->
+      <div class="mb-3">
+        <label class="form-label small text-muted">Email</label>
+        <input class="form-control minimalist-input" type="email" placeholder="Email" formControlName="email" />
+        <small class="text-danger" *ngIf="isInvalid('email')">
+          Enter a valid email
+        </small>
+      </div>
+
+      <!-- Password -->
+      <div class="mb-3">
+        <label class="form-label small text-muted">Password</label>
+        <input class="form-control minimalist-input" type="password" placeholder="Password" formControlName="password" />
+        <small class="text-danger" *ngIf="isInvalid('password')">
+          Password: 8+ with upper, lower, number
+        </small>
+      </div>
+
+      <!-- Role -->
+      <div class="mb-4">
+        <label class="form-label small text-muted">Role</label>
+        <select class="form-select minimalist-input" formControlName="role">
+          <option *ngFor="let r of roles" [value]="r">{{ r }}</option>
+        </select>
+      </div>
+
+      <!-- ✅ Gender (Radio Buttons) -->
+      <div class="mb-3">
+        <label class="form-label small text-muted d-block">Gender</label>
+        <div class="d-flex gap-4 flex-wrap">
+          <label class="form-check d-flex align-items-center gap-2 m-0">
+            <input class="form-check-input" type="radio" formControlName="gender" value="Male" />
+            <span class="form-check-label">Male</span>
+          </label>
+
+          <label class="form-check d-flex align-items-center gap-2 m-0">
+            <input class="form-check-input" type="radio" formControlName="gender" value="Female" />
+            <span class="form-check-label">Female</span>
+          </label>
+
+          <label class="form-check d-flex align-items-center gap-2 m-0">
+            <input class="form-check-input" type="radio" formControlName="gender" value="Other" />
+            <span class="form-check-label">Other</span>
+          </label>
+        </div>
+
+        <small class="text-danger" *ngIf="isInvalid('gender')">
+          Gender is required
+        </small>
+      </div>
+
+      <!-- ✅ Status (Permanent / Probationary) -->
+      <div class="mb-3">
+        <label class="form-label small text-muted d-block">Status</label>
+        <div class="d-flex gap-4 flex-wrap">
+          <label class="form-check d-flex align-items-center gap-2 m-0">
+            <input class="form-check-input" type="radio" formControlName="status" value="Permanent" />
+            <span class="form-check-label">Permanent</span>
+          </label>
+
+          <label class="form-check d-flex align-items-center gap-2 m-0">
+            <input class="form-check-input" type="radio" formControlName="status" value="Probationary" />
+            <span class="form-check-label">Probationary</span>
+          </label>
+        </div>
+
+        <small class="text-danger" *ngIf="isInvalid('status')">
+          Status is required
+        </small>
+      </div>
+
+      <!-- ✅ Comments (Notes) -->
+      <div class="mb-4">
+        <label class="form-label small text-muted">Comments / Notes</label>
+        <textarea
+          class="form-control minimalist-input"
+          rows="3"
+          placeholder="Optional notes..."
+          formControlName="comments"
+        ></textarea>
+      </div>
+
+      <!-- Submit -->
+      <button class="btn btn-dark w-100 minimalist-btn" type="submit" [disabled]="form.invalid">
+        Submit
+      </button>
+
+    </form>
+
+  </div>
+</div>

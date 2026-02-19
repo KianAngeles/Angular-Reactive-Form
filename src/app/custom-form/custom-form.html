@@ -1,0 +1,73 @@
+<div class="min-vh-100 d-flex align-items-center justify-content-center bg-light">
+  <div class="card shadow-sm border-0 p-4" style="width: 100%; max-width: 560px; border-radius: 12px;">
+
+    <h3 class="mb-1 text-center fw-semibold">Custom Form</h3>
+    <p class="text-center text-muted small mb-4">Student Registration (Reactive Form)</p>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+      <!-- Full Name -->
+      <div class="mb-3">
+        <label class="form-label small text-muted">Full Name</label>
+        <input class="form-control minimalist-input" placeholder="Enter full name" formControlName="fullName" />
+        <small class="text-danger d-block mt-1" *ngIf="isInvalid('fullName')">
+          Full name is required (min 3 characters).
+        </small>
+      </div>
+
+      <!-- Student ID -->
+      <div class="mb-3">
+        <label class="form-label small text-muted">Student ID</label>
+        <input class="form-control minimalist-input" placeholder="Format: 2026-1234" formControlName="studentId" />
+        <small class="text-danger d-block mt-1" *ngIf="isInvalid('studentId')">
+          Student ID is required (format: 2026-1234).
+        </small>
+      </div>
+
+      <!-- Email -->
+      <div class="mb-3">
+        <label class="form-label small text-muted">Email</label>
+        <input type="email" class="form-control minimalist-input" placeholder="Enter email" formControlName="email" />
+        <small class="text-danger d-block mt-1" *ngIf="isInvalid('email')">
+          Enter a valid email address.
+        </small>
+      </div>
+
+      <!-- Year Level -->
+      <div class="mb-3">
+        <label class="form-label small text-muted">Year Level</label>
+        <select class="form-select minimalist-input" formControlName="yearLevel">
+          <option value="" disabled selected>Select year level</option>
+          <option *ngFor="let y of yearLevels" [value]="y">{{ y }}</option>
+        </select>
+        <small class="text-danger d-block mt-1" *ngIf="isInvalid('yearLevel')">
+          Year level is required.
+        </small>
+      </div>
+
+      <!-- Terms -->
+      <div class="mb-4">
+        <label class="form-check d-flex align-items-center gap-2 m-0">
+          <input class="form-check-input" type="checkbox" formControlName="terms" />
+          <span class="form-check-label small">I agree to the terms and conditions</span>
+        </label>
+
+        <small class="text-danger d-block mt-1" *ngIf="isInvalid('terms')">
+          You must accept the terms to continue.
+        </small>
+      </div>
+
+      <!-- Submit -->
+      <button class="btn btn-dark w-100 minimalist-btn" type="submit" [disabled]="form.invalid">
+        Submit
+      </button>
+    </form>
+
+    <!-- Submitted box -->
+    <div class="alert alert-success mt-4" *ngIf="submitted">
+      <div class="fw-semibold mb-1">Submitted!</div>
+      <div class="small">Check console for form values.</div>
+    </div>
+
+  </div>
+</div>
